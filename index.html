@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanban</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.0"></script>
+  <style type="text/tailwindcss">
+    .field { @apply mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 font-normal focus:border-indigo-500 focus:outline-2 focus:outline-indigo-200; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-100 font-sans text-slate-800">
+  <header class="bg-linear-to-r from-indigo-600 to-purple-600 text-white">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      <h1 class="text-xl font-bold">▥ Kanban</h1>
+      <button id="add-btn" aria-label="Add task" class="size-9 rounded-lg bg-white/20 text-2xl leading-none hover:bg-white/30">+</button>
+    </div>
+  </header>
+
+  <main id="board" class="mx-auto grid max-w-6xl items-start gap-5 p-4 md:grid-cols-3 md:py-8"></main>
+
+  <dialog id="modal" class="m-auto w-[min(92vw,30rem)] rounded-xl p-0 shadow-2xl backdrop:bg-black/50">
+    <form id="form" class="space-y-4 p-5">
+      <div class="flex justify-between border-b border-slate-200 pb-3">
+        <h2 id="modal-title" class="font-bold"></h2>
+        <button type="button" data-close aria-label="Close">✕</button>
+      </div>
+      <label class="block text-sm font-medium">Task Title <span class="text-red-500">*</span>
+        <input name="title" required maxlength="100" dir="auto" placeholder="What needs to be done?" class="field" />
+      </label>
+      <div class="grid grid-cols-2 gap-3 text-sm font-medium">
+        <label>Priority
+          <select name="priority" class="field">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+        <label>Due Date <input name="dueDate" type="date" class="field" /></label>
+      </div>
+      <label class="block text-sm font-medium">Description
+        <textarea name="description" rows="3" maxlength="500" dir="auto" placeholder="Add more details about this task..." class="field"></textarea>
+      </label>
+      <p id="counter" class="text-right text-xs text-slate-400"></p>
+      <div class="grid grid-cols-2 gap-3 font-medium">
+        <button type="button" data-close class="rounded-lg bg-slate-100 py-2 hover:bg-slate-200">Cancel</button>
+        <button id="submit" class="rounded-lg bg-indigo-600 py-2 text-white hover:bg-indigo-700"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" class="fixed right-4 top-4 hidden rounded-lg bg-emerald-500 px-4 py-2 font-medium text-white shadow-lg"></div>
+  <script  src="./dist/index.js"></script>
+</body>
+</html>
